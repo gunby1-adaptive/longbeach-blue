@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long Beach Blues</title>
+<meta name="claude:search" content="Landing page for longbeach.blue, a hub for the blues in Long Beach, California. A night photo of the Long Beach sign framed by tall palm trees fades into a distressed black and blue skyline as you scroll, with full-color link panels to the Long Beach Blues Society, Blues Across America, the New Blues Festival, the Long Beach Music Museum, the Bill Grisolia Band, the Blues Foundation and GIG International, plus About and Contact sections.">
+<meta name="description" content="The blues in Long Beach, California: the Long Beach Blues Society, the New Blues Festival, the Long Beach Music Museum and more.">
+<meta property="og:title" content="Long Beach Blues">
+<meta property="og:description" content="The blues in Long Beach, California. Blues society, festival, museum and band links.">
+<meta property="og:image" content="https://longbeach.blue/hero.jpg">
+<meta property="og:url" content="https://longbeach.blue/">
+<meta name="theme-color" content="#07122f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="preload" href="viper-nora.otf" as="font" type="font/otf" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* Night sky over the Long Beach sign, blue light. Viper Nora distressed display, Archivo Black for labels, Archivo for text. */
+@font-face{font-family:"Viper Nora";src:url("viper-nora.otf") format("opentype");font-display:swap}
+:root{
+  --black:#0b0b0c; --ink:#05070d; --sky-top:#07122f; --navy:#0a1d3d; --riso:#2f6fe0; --sky:#8cc0ff; --paper:#eef3ff;
+  --display:"Viper Nora","Anton",Impact,sans-serif;
+  --label:"Archivo Black","Helvetica Neue",Arial,sans-serif;
+  --body:"Archivo",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;color-scheme:dark}
+html,body{margin:0}
+body{background:var(--black);color:var(--paper);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+/* Fixed backdrops: the sign photo fades out and the city fades in as you scroll */
+.backdrop{position:fixed;inset:0;z-index:0;pointer-events:none}
+.bd-hero{background:#06080e;overflow:hidden}
+/* Pinned to the top at full width so the sign stays high in the frame; fades into the dark below */
+.bd-hero img{position:absolute;top:0;left:50%;transform:translateX(-50%);width:100%;height:auto;min-height:100%;object-fit:cover;object-position:50% 0;
+  -webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 80%,transparent 100%)}
+@media (max-aspect-ratio:6/5){.bd-hero img{min-height:0;top:56px}}
+@media (max-aspect-ratio:2/3){.bd-hero img{width:140vw}}
+.bd-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,8,14,.7),transparent 30%)}
+.bd-city{opacity:0;background:var(--ink) center/cover no-repeat}
+.bd-city::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,13,.55),rgba(5,7,13,.35) 40%,rgba(5,7,13,.7))}
+.page{position:relative;z-index:1}
+</style>
+<div class="backdrop bd-city" id="city" style="background-image:url('skyline.jpg')" role="img" aria-label="Illustration of the downtown Long Beach skyline at night"></div>
+<div class="backdrop bd-hero" id="heroBg"><img src="hero.jpg" alt="The Long Beach sign at night under tall palm trees"></div>
+
+<div class="page">
+
+<style>
+.nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px clamp(16px,3vw,40px);transition:background .3s ease,padding .3s ease}
+.nav.solid{background:rgba(5,7,13,.86);backdrop-filter:blur(6px);padding-top:14px;padding-bottom:14px;box-shadow:0 1px 0 rgba(140,192,255,.18)}
+.brand{font-family:var(--display);font-size:clamp(20px,2.2vw,28px);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:#2b7bff;text-shadow:0 0 18px rgba(43,123,255,.45);white-space:nowrap}
+.brand:hover{color:var(--sky)}
+@media (max-width:520px){.nav{gap:10px}.menu{gap:14px}.menu a{font-size:11px;letter-spacing:.1em}}
+.menu{display:flex;gap:clamp(18px,3vw,44px);margin:0;padding:0;list-style:none}
+.menu a{font-family:var(--label);font-size:clamp(13px,1.3vw,16px);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;position:relative;padding:6px 0}
+.menu a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:3px;background:var(--riso);transition:right .25s ease}
+.menu a:hover::after,.menu a:focus-visible::after{right:0}
+</style>
+<nav class="nav" id="nav" aria-label="Main">
+  <a class="brand" href="#top">Longbeach.blue</a>
+  <ul class="menu">
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#links">Links</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+</nav>
+
+<style>
+.splash{height:100vh;height:100svh;position:relative}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-family:var(--label);font-size:12px;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;color:var(--sky);display:flex;flex-direction:column;align-items:center;gap:8px}
+.cue span{display:block;width:2px;height:34px;background:linear-gradient(var(--sky),transparent);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+</style>
+<header class="splash" id="top">
+  <h1 class="sr">Long Beach Blues</h1>
+  <a class="cue" href="#links">Links<span></span></a>
+</header>
+
+<style>
+.section{max-width:1200px;margin:0 auto;padding:clamp(64px,9vw,120px) clamp(12px,2vw,24px) 24px;scroll-margin-top:60px}
+.h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(64px,11vw,150px);line-height:.9;letter-spacing:.02em;margin:0 0 .3em;color:#d6d9e0;text-wrap:balance}
+.h2 em{font-style:normal;color:var(--riso)}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,22px)}
+/* an odd last panel sits centered at half width */
+.grid > .tile:last-child:nth-child(odd){grid-column:1 / -1;justify-self:center;width:calc(50% - clamp(12px,1.6vw,22px) / 2)}
+@media (max-width:680px){.grid{grid-template-columns:1fr}.grid > .tile:last-child:nth-child(odd){width:100%}}
+
+.tile{position:relative;display:block;text-decoration:none;background:var(--navy);overflow:hidden;isolation:isolate;
+  box-shadow:0 0 0 1px rgba(140,192,255,.16),0 18px 40px -20px rgba(0,0,0,.9);
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease}
+.art{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--ink)}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .35s ease}
+.art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(5,7,13,.55));transition:opacity .35s ease;pointer-events:none}
+.label{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:16px 18px 18px;background:rgba(5,7,13,.92);border-top:3px solid var(--riso);transition:background .3s ease}
+.label > span:first-child{display:flex;flex-direction:column;gap:5px}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--sky)}
+.name{font-family:var(--label);font-size:clamp(19px,2.2vw,27px);line-height:1.05;text-transform:uppercase;letter-spacing:.03em;text-wrap:balance}
+.go{flex:none;width:40px;height:40px;border:2px solid var(--paper);border-radius:50%;display:grid;place-items:center;font-size:18px;font-weight:800;transition:transform .35s cubic-bezier(.2,.7,.2,1),background .3s ease,border-color .3s ease}
+
+.tile:hover,.tile:focus-visible{transform:translateY(-8px);box-shadow:0 0 0 3px var(--riso),0 0 46px -6px rgba(47,111,224,.75),0 28px 50px -24px #000}
+.tile:hover .art img,.tile:focus-visible .art img{transform:scale(1.06);filter:saturate(1.15) brightness(1.06)}
+.tile:hover .art::after{opacity:0}
+.tile:hover .label,.tile:focus-visible .label{background:var(--riso)}
+.tile:hover .kicker,.tile:focus-visible .kicker{color:var(--paper)}
+.tile:hover .go,.tile:focus-visible .go{transform:rotate(-45deg);background:var(--paper);color:var(--riso);border-color:var(--paper)}
+
+/* Slide in on scroll */
+.js .tile.l,.js .tile.r,.js .tile.c{opacity:0}
+.js .tile.l{transform:translateX(-56px)}
+.js .tile.r{transform:translateX(56px)}
+.js .tile.c{transform:translateY(48px)}
+.js .tile.in{opacity:1;transform:none;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .8s ease,box-shadow .35s ease}
+.js .tile.in:hover,.js .tile.in:focus-visible{transform:translateY(-8px);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease}
+@media (prefers-reduced-motion:reduce){.js .tile.l,.js .tile.r,.js .tile.c{opacity:1;transform:none}}
+</style>
+<main>
+<section class="section" id="links" aria-labelledby="links-h">
+  <h2 class="h2" id="links-h">Links</h2>
+  <div class="grid">
+
+    <a class="tile l" href="https://longbeachbluessociety.org">
+      <div class="art"><img src="lbbs.jpg" alt="The Long Beach Blues Society homepage" loading="lazy"></div>
+      <div class="label"><span><span class="kicker">longbeachbluessociety.org</span><span class="name">Long Beach Blues&nbsp;Society</span></span><span class="go" aria-hidden="true">&rarr;</span></div>
+    </a>
+
+    <a class="tile r" href="https://bluesacrossamerica.com">
+      <div class="art"><img src="bluesacrossamerica.jpg" alt="The Blues Across America homepage" loading="lazy"></div>
+      <div class="label"><span><span class="kicker">bluesacrossamerica.com</span><span class="name">Blues Across&nbsp;America</span></span><span class="go" aria-hidden="true">&rarr;</span></div>
+    </a>
+
+    <a class="tile l" href="https://newbluesfestival.com">
+      <div class="art"><img src="newbluesfestival.jpg" alt="The New Blues Festival homepage" loading="lazy"></div>
+      <div class="label"><span><span class="kicker">newbluesfestival.com</span><span class="name">New Blues&nbsp;Festival</span></span><span class="go" aria-hidden="true">&rarr;</span></div>
+    </a>
+
+    <a class="tile r" href="https://longbeachmusicmuseum.org">
+      <div class="art"><img src="lbmm.jpg" alt="The Long Beach Music Museum homepage" loading="lazy"></div>
+      <div class="label"><span><span class="kicker">longbeachmusicmuseum.org</span><span class="name">Long Beach Music&nbsp;Museum</span></span><span class="go" aria-hidden="true">&rarr;</span></div>
+    </a>
+
+    <a class="tile l" href="https://billgrisolia.com">
+      <div class="art"><img src="billgrisolia.jpg" alt="The billgrisolia.com homepage" loading="lazy"></div>
+      <div class="label"><span><span class="kicker">billgrisolia.com</span><span class="name">Bill Grisolia&nbsp;Band</span></span><span class="go" aria-hidden="true">&rarr;</span></div>
+    </a>
+
+    <a class="tile r" href="https://blues.org">
+      <div class="art"><img src="bluesfoundation.jpg" alt="The Blues Foundation homepage" loading="lazy"></div>
+      <div class="label"><span><span class="kicker">blues.org</span><span class="name">The Blues&nbsp;Foundation</span></span><span class="go" aria-hidden="true">&rarr;</span></div>
+    </a>
+
+    <a class="tile c" href="https://giginternational.org">
+      <div class="art"><img src="newbluesfestival.jpg" alt="GIG International homepage image" loading="lazy"></div>
+      <div class="label"><span><span class="kicker">giginternational.org</span><span class="name">GIG&nbsp;International</span></span><span class="go" aria-hidden="true">&rarr;</span></div>
+    </a>
+
+  </div>
+</section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,56px);align-items:end}
+@media (max-width:820px){.about{grid-template-columns:1fr}}
+.prose{background:rgba(5,7,13,.78);border-left:4px solid var(--riso);padding:clamp(20px,3vw,36px)}
+.prose p{margin:0 0 1em;font-size:clamp(17px,1.6vw,20px);line-height:1.6;max-width:62ch;text-wrap:pretty}
+.prose p:last-child{margin-bottom:0}
+.prose strong{font-family:var(--label);font-weight:400;letter-spacing:.04em;text-transform:uppercase;color:var(--sky)}
+</style>
+<section class="section" id="about" aria-labelledby="about-h">
+  <div class="about">
+    <h2 class="h2" id="about-h">Long Beach <em>Blues</em></h2>
+    <div class="prose">
+      <p><strong>Long Beach</strong> has carried the blues for decades. The Long Beach Blues Festival started in 1980 and grew into one of the largest blues festivals around and the second oldest on the West&nbsp;Coast.</p>
+      <p>Today the Long Beach Blues Society keeps it going. The nonprofit produces the New Blues Festival and brings live blues into schools, senior centers and veterans programs across the&nbsp;city.</p>
+      <p>The Long Beach Music Museum celebrates the artists who came out of this town, and longbeach.blue gathers the people and places behind the scene in one&nbsp;spot.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(12px,1.6vw,22px)}
+.card{display:flex;flex-direction:column;gap:10px;padding:24px;background:rgba(5,7,13,.82);border:1px solid rgba(140,192,255,.22);text-decoration:none;transition:transform .3s cubic-bezier(.2,.7,.2,1),background .3s ease,border-color .3s ease}
+.card .kicker{color:var(--sky)}
+.card b{font-family:var(--label);font-weight:400;font-size:clamp(20px,2vw,26px);text-transform:uppercase;letter-spacing:.03em;text-wrap:balance;overflow-wrap:anywhere}
+.card b.mail{font-size:clamp(15px,1.4vw,18px);text-transform:none;letter-spacing:.01em}
+.card small{font-size:15px;line-height:1.5;color:#c8d3e6;text-wrap:pretty}
+.card:hover,.card:focus-visible{transform:translateY(-6px);background:var(--riso);border-color:var(--riso)}
+.card:hover .kicker,.card:hover small{color:var(--paper)}
+</style>
+<section class="section" id="contact" aria-labelledby="contact-h">
+  <h2 class="h2" id="contact-h">Contact</h2>
+  <div class="contact">
+    <a class="card" href="mailto:info@longbeachbluessociety.org">
+      <span class="kicker">Long Beach Blues Society</span>
+      <b class="mail">info@longbeachbluessociety.org</b>
+      <small>Call (562)&nbsp;762-8317</small>
+    </a>
+    <a class="card" href="https://bluesacrossamerica.com">
+      <span class="kicker">Booking</span>
+      <b>Book the&nbsp;band</b>
+      <small>Casinos, festivals, clubs and private events through Blues Across&nbsp;America.</small>
+    </a>
+    <a class="card" href="https://longbeachmusicmuseum.org">
+      <span class="kicker">Long Beach Music Museum</span>
+      <b>Visit the&nbsp;museum</b>
+      <small>Artists, live shows and ways to support the&nbsp;museum.</small>
+    </a>
+  </div>
+</section>
+</main>
+
+<style>
+.foot{max-width:1200px;margin:0 auto;padding:56px clamp(12px,2vw,24px) 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-family:var(--label);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--sky)}
+</style>
+<footer class="foot">
+  <span>longbeach.blue &middot; Long Beach,&nbsp;California</span>
+  <a href="#top" style="text-decoration:none">Back to&nbsp;top &uarr;</a>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var hero=document.getElementById('heroBg'), city=document.getElementById('city'), nav=document.getElementById('nav'), ticking=false;
+  function update(){
+    var p=Math.min(1,Math.max(0,window.scrollY/(window.innerHeight*0.8)));
+    hero.style.opacity=(1-p).toFixed(3);
+    city.style.opacity=p.toFixed(3);
+    nav.classList.toggle('solid',window.scrollY>window.innerHeight*0.6);
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});
+  window.addEventListener('resize',update);
+  update();
+
+  var tiles=document.querySelectorAll('.tile');
+  if(!('IntersectionObserver' in window)){tiles.forEach(function(t){t.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        var i=Array.prototype.indexOf.call(tiles,e.target);
+        e.target.style.transitionDelay=((i%2)*0.08)+'s';
+        e.target.classList.add('in');
+        setTimeout(function(){e.target.style.transitionDelay='0s'},900);
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+  tiles.forEach(function(t){io.observe(t)});
+})();
+</script>
+</body>
+</html>
