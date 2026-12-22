@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Long Beach Blues</title>
-<meta name="claude:search" content="Landing page for longbeach.blue, a hub for the blues in Long Beach, California. A night photo of the Long Beach sign framed by tall palm trees fades into a distressed black and blue skyline as you scroll, with full-color link panels to the Long Beach Blues Society, Blues Across America, the New Blues Festival, the Long Beach Music Museum, the Bill Grisolia Band, the Blues Foundation and GIG International, plus About and Contact sections.">
+<meta name="claude:search" content="Landing page for longbeach.blue, a hub for the blues in Long Beach, California. A night photo of the Long Beach sign framed by tall palm trees fades into a distressed black and blue skyline as you scroll, with full-color link panels to the Long Beach Blues Society, Blues Across America, the New Blues Festival, the Long Beach Music Museum, the Bill Grisolia Band, the Blues Foundation and GIG International, plus About, Donate and Contact sections.">
 <meta name="description" content="The blues in Long Beach, California: the Long Beach Blues Society, the New Blues Festival, the Long Beach Music Museum and more.">
 <meta property="og:title" content="Long Beach Blues">
 <meta property="og:description" content="The blues in Long Beach, California. Blues society, festival, museum and band links.">
@@ -60,11 +60,15 @@ a{color:inherit}
 .nav.solid{background:rgba(5,7,13,.86);backdrop-filter:blur(6px);padding-top:14px;padding-bottom:14px;box-shadow:0 1px 0 rgba(140,192,255,.18)}
 .brand{font-family:var(--display);font-size:clamp(20px,2.2vw,28px);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:#2b7bff;text-shadow:0 0 18px rgba(43,123,255,.45);white-space:nowrap}
 .brand:hover{color:var(--sky)}
-@media (max-width:520px){.nav{gap:10px}.menu{gap:14px}.menu a{font-size:11px;letter-spacing:.1em}}
 .menu{display:flex;gap:clamp(18px,3vw,44px);margin:0;padding:0;list-style:none}
 .menu a{font-family:var(--label);font-size:clamp(13px,1.3vw,16px);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;position:relative;padding:6px 0}
 .menu a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:3px;background:var(--riso);transition:right .25s ease}
 .menu a:hover::after,.menu a:focus-visible::after{right:0}
+.menu a.donate-pill{background:#2b7bff;color:#fff;padding:7px 14px;border-radius:999px;box-shadow:0 0 18px rgba(43,123,255,.45);transition:background .25s ease,color .25s ease}
+.menu a.donate-pill::after{display:none}
+.menu a.donate-pill:hover,.menu a.donate-pill:focus-visible{background:var(--paper);color:#1d4ed8}
+@media (max-width:520px){.nav{gap:10px}.menu{gap:14px}.menu a{font-size:11px;letter-spacing:.1em}}
+@media (max-width:420px){.brand{font-size:17px}.menu{gap:10px}.menu a{font-size:10px;letter-spacing:.06em}.menu a.donate-pill{padding:5px 9px}}
 </style>
 <nav class="nav" id="nav" aria-label="Main">
   <a class="brand" href="#top">Longbeach.blue</a>
@@ -72,6 +76,7 @@ a{color:inherit}
     <li><a href="#contact">Contact</a></li>
     <li><a href="#links">Links</a></li>
     <li><a href="#about">About</a></li>
+    <li><a class="donate-pill" href="#donate">Donate</a></li>
   </ul>
 </nav>
 
@@ -184,6 +189,34 @@ a{color:inherit}
       <p>Today the Long Beach Blues Society keeps it going. The nonprofit produces the New Blues Festival and brings live blues into schools, senior centers and veterans programs across the city and&nbsp;beyond. It also presents Community Concerts, often partnering with leading cultural institutions like KJAZZ, the Aquarium of the Pacific, the Museum of Latin American Art and the City of Long&nbsp;Beach.</p>
       <p>The Long Beach Music Museum celebrates the artists who came out of this town, and longbeach.blue gathers the people and places behind the scene in one&nbsp;spot.</p>
     </div>
+  </div>
+</section>
+
+<style>
+.donate{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(12px,1.6vw,22px)}
+.give{display:flex;flex-direction:column;gap:12px;padding:clamp(22px,3vw,34px);background:linear-gradient(160deg,rgba(29,78,216,.94),rgba(10,29,61,.94));border:1px solid rgba(140,192,255,.35);text-decoration:none;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease}
+.give .kicker{color:var(--sky)}
+.give b{font-family:var(--display);font-weight:400;font-size:clamp(34px,4vw,54px);line-height:.95;text-transform:uppercase;letter-spacing:.02em;text-wrap:balance}
+.give small{font-size:16px;line-height:1.5;color:#dbe6fb;max-width:44ch;text-wrap:pretty}
+.give .btn{align-self:flex-start;margin-top:8px;font-family:var(--label);font-size:14px;letter-spacing:.14em;text-transform:uppercase;background:var(--paper);color:#1d4ed8;padding:13px 20px;border-radius:999px;transition:background .3s ease,color .3s ease}
+.give:hover,.give:focus-visible{transform:translateY(-6px);box-shadow:0 0 0 3px #2b7bff,0 0 46px -6px rgba(43,123,255,.75)}
+.give:hover .btn,.give:focus-visible .btn{background:#2b7bff;color:#fff}
+</style>
+<section class="section" id="donate" aria-labelledby="donate-h">
+  <h2 class="h2" id="donate-h">Donate</h2>
+  <div class="donate">
+    <a class="give" href="https://www.zeffy.com/en-US/donation-form/support-the-long-beach-blues-society" target="_blank" rel="noopener">
+      <span class="kicker">Long Beach Blues Society</span>
+      <b>Keep the blues&nbsp;alive</b>
+      <small>Your gift brings live blues into schools, senior centers and veterans programs across the city and&nbsp;beyond.</small>
+      <span class="btn">Donate to the Blues&nbsp;Society &rarr;</span>
+    </a>
+    <a class="give" href="https://www.zeffy.com/en-US/donation-form/donate-to-support-the-long-beach-music-museum" target="_blank" rel="noopener">
+      <span class="kicker">Long Beach Music Museum</span>
+      <b>Support the&nbsp;museum</b>
+      <small>Help celebrate and preserve the music that came from Long&nbsp;Beach.</small>
+      <span class="btn">Donate to the&nbsp;Museum &rarr;</span>
+    </a>
   </div>
 </section>
 
